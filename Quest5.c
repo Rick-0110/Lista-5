@@ -1,3 +1,4 @@
+
 /*
 Autor: Henrique Matos
 Construir um programa que receba um conjunto de números inteiros e informe o sucessor
@@ -19,68 +20,76 @@ int entrada() {
     return num;
 }
 
-int computacao(int num) {
-    int maiorFib = -1; 
-    int anterior, atual, proximo;
-    int candidato, i, divisores, sucessorPrimo = -1;
-    char continuar;
-
-
-    while (1) {
-        if (num == 0) {
-            if (num > maiorFib) {
-                maiorFib = num;
-            }
-        } else {
-            anterior = 0;
-            atual = 1;
-
-            while (atual < num) {
-                proximo = anterior + atual;
-                anterior = atual;
-                atual = proximo;
-            }
-
-            if (atual == num && num > maiorFib) {
-                maiorFib = num;
-            }
-        }
-
-
-        printf("Deseja digitar outro numero? s ou n: ");
-        scanf(" %c", &continuar);
-
-        if (continuar != 's' && continuar != 'S') {
-            break;
-        }
-
-        num = entrada();
-    }
-    
-    if (maiorFib != -1) {
-        candidato = maiorFib + 1; 
-
-        while (1) {
-            divisores = 0;
-
-            for (i = 1; i <= candidato; i++) {
-                if (candidato % i == 0) {
-                    divisores++;
-                }
-            }
-
-            if (divisores == 2) {
-                sucessorPrimo = candidato;
-                break; 
-            }
-
-            candidato++;
-        }
+int ehFibo(int num) {
+    if (num == 0) {
+        return 1;
     }
 
-    return sucessorPrimo;
+    int anterior = 0, atual = 1, proximo;
+
+    while (atual < num) {
+        proximo = anterior + atual;
+        anterior = atual;
+        atual = proximo;
+    }
+
+    return (atual == num);
 }
 
+int ehPrimo(int num) {
+    if (num < 2) {
+        return 0;
+    }
+
+    for (int i = 2; i * i <= num; i++) {
+        if (num % i == 0) {
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
+int proximoPrimo(int base) {
+    int candidato = base + 1;
+
+    while (!ehPrimo(candidato)) {
+        candidato++;
+    }
+
+    return candidato;
+}
+
+char desejaContinuar() {
+    char continuar;
+    do {
+        printf("Deseja digitar outro numero? s/n: ");
+        scanf(" %c", &continuar);
+    } while (continuar != 's' && continuar != 'S' && continuar != 'n' && continuar != 'N');
+
+    return continuar;
+}
+
+int processar() {
+    int num, maiorFib = -1;
+    char continuar = 's';
+
+    while (continuar == 's' || continuar == 'S') {
+        num = entrada();
+
+        if (ehFibo(num) && num > maiorFib) {
+            maiorFib = num;
+        }
+
+        continuar = desejaContinuar();
+    }
+
+    if (maiorFib == -1) {
+        return -1; 
+    }
+
+    return proximoPrimo(maiorFib);
+}
 
 void resultado(int primo) {
     if (primo == -1) {
@@ -91,13 +100,7 @@ void resultado(int primo) {
 }
 
 int main() {
-    int primeiroNum, sucessorPrimo;
-
-  
-    primeiroNum = entrada();
-
-    sucessorPrimo = computacao(primeiroNum);
-
+    int sucessorPrimo = processar();
     resultado(sucessorPrimo);
 
     return 0;

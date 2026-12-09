@@ -29,53 +29,106 @@ int entrada() {
         }
     } while (opcao < 1 || opcao > 3);
 
-    return opcao;
+     return opcao;
 }
 
-float computacao(int opcao) {
-    float n1, n2, n3, p1, p2, p3, media = 0;
+float lerNota(int numNota){
+float nota;
 
-    if (opcao == 1) {
-        printf("Digite a primeira nota: ");
-        scanf("%f", &n1);
-        printf("Digite a segunda nota: ");
-        scanf("%f", &n2);
+do{
+    printf("Digite sua nota %i: ", numNota);
+    scanf("%f", &nota);
 
-        media = (n1 + n2) / 2.0;
-
-    } else if (opcao == 2) {
-        printf("Digite a primeira nota e seu peso: ");
-        scanf("%f %f", &n1, &p1);
-        printf("Digite a segunda nota e seu peso: ");
-        scanf("%f %f", &n2, &p2);
-        printf("Digite a terceira nota e seu peso: ");
-        scanf("%f %f", &n3, &p3);
-
-        media = (n1 * p1 + n2 * p2 + n3 * p3) / (p1 + p2 + p3);
+    if (nota < 0){
+        printf("Nota tem que ser positiva!");
     }
+}while(nota < 0);
 
-    return media;
+return nota;
+
 }
 
-void resultado(int opcao, float media) {
-    if (opcao == 1) {
-        printf("\nMedia aritmetica = %.2f\n", media);
-    } else if (opcao == 2) {
-        printf("\nMedia ponderada = %.2f\n", media);
-    } else {
-        printf("\nPrograma encerrado\n");
+float lerPeso(int numPeso){
+
+float peso;
+
+do{
+    printf("Digite o peso da nota %i: ", numPeso);
+    scanf("%f", &peso);
+
+    if (peso < 0){
+        printf("Nota tem que ser positiva!");
     }
+}while(peso < 0);
+
+return peso;
+
+}
+void resultado(float media){
+
+printf("Média calculada: %.1f", media);
+
+}
+void mediaPonderada()
+{
+    float n1, n2, n3, p1, p2, p3, media;
+ n1 = lerNota(1);
+    p1 = lerPeso(1);
+
+    n2 = lerNota(2);
+    p2 = lerPeso(2);
+
+    n3 = lerNota(3);
+    p3 = lerPeso(3);
+
+    media = (n1 * p1 + n2 * p2 + n3 * p3) / (p1 + p2 + p3);
+
+    resultado(media);
+}
+
+void mediaArit()
+{
+float n1, n2, media;
+
+    n1 = lerNota(1);
+
+    n2 = lerNota(2);
+
+
+media = (n1 + n2) / 2.0;
+
+ resultado(media);
+}
+
+
+void processarOpcao(int opcao) {
+    float media = 0;
+    float n1, n2, n3, p1, p2, p3;
+
+    if (opcao == 1) {
+
+    mediaArit();
+
+    } else if (opcao == 2) {
+    mediaPonderada();
+    }
+
+
 }
 
 int main() {
-    int opcao;
+
+int opcao;
+    do
+    {
+
+
     float media;
 
     opcao = entrada();
 
-    media = computacao(opcao);
+    processarOpcao(opcao);
 
-    resultado(opcao, media);
-
+    }while (opcao!=3);
     return 0;
 }

@@ -6,6 +6,7 @@ encerrada mediante questionamento ao usuário.
 */
 #include <stdio.h>
 
+
 int entrada() {
     int num;
     do {
@@ -17,52 +18,49 @@ int entrada() {
 }
 
 int ehFibo(int num) {
-    int contFibonacci = 0;
-    int anterior, atual, proximo;
-    char continuar;
+    int anterior = 1, atual = 1, proximo;
 
-    while (1) {
-
-        anterior = 1;
-        atual = 1;
-
-        while (atual < num) {
-            proximo = anterior + atual;
-            anterior = atual;
-            atual = proximo;
-        }
-
-        if (atual == num) {
-            contFibonacci++;
-        }
-
-        printf("Deseja digitar outro numero? (s/n): ");
-        scanf(" %c", &continuar);
-
-        if (continuar != 's' && continuar != 'S') {
-            break;
-        }
-
-        num = entrada();
+    while (atual < num) {
+        proximo = anterior + atual;
+        anterior = atual;
+        atual = proximo;
     }
 
-    return contFibonacci;
+    if (atual == num) {
+        return 1;
+    }
+    return 0;
 }
 
-int resultado(int total)
-{
+char desejaContinuar() {
+    char continuar;
+    do {
+        printf("Deseja digitar outro numero? (s/n): ");
+        scanf(" %c", &continuar);
+    } while (continuar != 's' && continuar != 'S' && continuar != 'n' && continuar != 'N');
+
+    return continuar;
+}
+
+void resultado(int total) {
     printf("Quantidade de numeros de Fibonacci: %d\n", total);
 }
 
 
-int main()
-{
-int primeiroNum, totalFibonacci;
-    primeiroNum = entrada();
+int main() {
+    int num, totalFibonacci = 0;
+    char continuar;
 
+    do {
+        num = entrada();
 
-    totalFibonacci = ehFibo(primeiroNum);
+        if (ehFibo(num) == 1) {
+            totalFibonacci++;
+        }
 
+        continuar = desejaContinuar();
+
+    } while (continuar == 's' || continuar == 'S');
 
     resultado(totalFibonacci);
 
